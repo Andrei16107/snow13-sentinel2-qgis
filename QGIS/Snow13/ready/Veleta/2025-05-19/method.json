@@ -1,0 +1,66 @@
+{
+  "product": "S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605",
+  "source": "Element 84 Earth Search v1, вырезка из Sentinel-2 L2A COG",
+  "catalog": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30SVG_20250519_0_L2A",
+  "copernicus_catalog": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605",
+  "asset_urls": {
+    "B03": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/5/S2A_30SVG_20250519_0_L2A/B03.tif",
+    "B11": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/5/S2A_30SVG_20250519_0_L2A/B11.tif",
+    "SCL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/5/S2A_30SVG_20250519_0_L2A/SCL.tif",
+    "TCI": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/5/S2A_30SVG_20250519_0_L2A/TCI.tif"
+  },
+  "scale": {
+    "B03": 0.0001,
+    "B11": 0.0001
+  },
+  "offset": {
+    "B03": 0,
+    "B11": 0
+  },
+  "earthsearch_boa_offset_applied": true,
+  "attribution": "Contains modified Copernicus Sentinel data 2025.",
+  "id": "S2A_30SVG_20250519_0_L2A",
+  "date": "2025-05-19",
+  "tile": "30SVG",
+  "epsg": 32630,
+  "bounds": [
+    461220,
+    4099920,
+    467760,
+    4106620
+  ],
+  "grid_m": 20,
+  "nodata": 255,
+  "QA": {
+    "0": "Видимая поверхность без снега",
+    "1": "NDSI ≥ 0,40",
+    "2": "Поддержка SCL 11 у порога",
+    "3": "Одиночная метка воды внутри снежного поля",
+    "4": "Тёмный сигнал при высоком индексе",
+    "5": "Порог или неоднородная граница",
+    "6": "Соседство облака или его тени",
+    "7": "Нет измерения или дефект",
+    "8": "Тёмная область / тень рельефа (SCL 2)",
+    "9": "Облачная тень (SCL 3)",
+    "10": "Облако (SCL 8/9/10)",
+    "11": "Вода (SCL 6)",
+    "12": "Неопределённый класс SCL 7",
+    "13": "Конфликт воды и высокого NDSI"
+  },
+  "state": {
+    "0": "без снега",
+    "1": "снег",
+    "2": "исключено",
+    "3": "проверить"
+  },
+  "state_counts": [
+    77398,
+    30502,
+    419,
+    1226
+  ],
+  "no_measurement": 0,
+  "ndsi": "(B03 - B11) / (B03 + B11)",
+  "method": "v3 • параметры в функции classify файла snow.py",
+  "code_sha256": "38b39dec54990aad76e7e35b53c7bd0dc6dcae79e6b3aee76b94043a480f47cc"
+}

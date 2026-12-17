@@ -1,0 +1,83 @@
+﻿Путь в исходном комплекте;Размер_байт;SHA256
+03.2 · Геоданные и подготовка к разметке — слайды.pdf;797742;6a1d136e283db7d3f0540b70e7992935e27beb626194999f8d54459b4ab3c8ef
+04.1 · Нейросетевые архитектуры — слайды.pdf;1804642;28af102e85863430928dbec248b90185441fce3265b16c3129f23124e8db9c23
+satellite_lab/satellite_lab/check_env.py;1289;94d52422e47bdc0b9cbf6e371d8599e5b0ac5a0480f74c7654d13553f8b247c4
+satellite_lab/satellite_lab/environment.yml;159;dea635649dc1f4056312b42b7944d454824421c75a94169f15878b72401ca3bd
+satellite_lab/satellite_lab/practice_5_3/data/date_a_mask.tif;659;1ac6c7a62f181d6e7f63fa1e4ad2d34685a60a7dbd74ebe8d50b9e548f5265be
+satellite_lab/satellite_lab/practice_5_3/data/date_b_mask.tif;667;648f72e848401c8374916f1cee6e7bf36ee76123dcb7dcd96511700b2c5478e2
+satellite_lab/satellite_lab/practice_5_3/practice_5_3.py;4650;48f4c3eabc8d88cb8566a4cef977197a57a5a241908aff8e092f5c9db6118e20
+satellite_lab/satellite_lab/practice_5_4/check_module5.py;6821;9c794be0d7f63a42674caf60c98be4c1369f2c0d81bce2be6979628f5dbbc753
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_a_bands.tif;131564;cf18c27107ab4da5f391b6f8aa2200c2b818b4b3b8ceaf240dd6fd735c06faf3
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_a_mask.tif;659;1ac6c7a62f181d6e7f63fa1e4ad2d34685a60a7dbd74ebe8d50b9e548f5265be
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_a_truth.tif;653;30f6b500312a81b0825658d1f27d56ef11b0c0d472a2565a4fceee8048bec2d5
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_b_bands.tif;131435;03557c818bca8b2090a6c9c75167c6ac44e6f18e78b8857ef861b8dca0165fc7
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_b_mask.tif;667;648f72e848401c8374916f1cee6e7bf36ee76123dcb7dcd96511700b2c5478e2
+satellite_lab_5_4_data/satellite_lab/practice_5_4/data/date_b_truth.tif;661;5b39a4a1711e9e7b9b982cdecad10bc76a8de2c13c3457f654d1631f4e5e6e13
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/DGTU_start/data/date_a_mask.tif;659;1ac6c7a62f181d6e7f63fa1e4ad2d34685a60a7dbd74ebe8d50b9e548f5265be
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/DGTU_start/data/date_b_mask.tif;667;648f72e848401c8374916f1cee6e7bf36ee76123dcb7dcd96511700b2c5478e2
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/DGTU_start/practice_5_3.py;4650;48f4c3eabc8d88cb8566a4cef977197a57a5a241908aff8e092f5c9db6118e20
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/check_environment.py;2300;c9409b7752c12bb775f282b10a4fe896cd82b73629811df30466f6e6500e4e22
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/data/date_a_bands.tif;131564;cf18c27107ab4da5f391b6f8aa2200c2b818b4b3b8ceaf240dd6fd735c06faf3
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/data/date_a_mask.tif;659;1ac6c7a62f181d6e7f63fa1e4ad2d34685a60a7dbd74ebe8d50b9e548f5265be
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/data/date_b_bands.tif;131435;03557c818bca8b2090a6c9c75167c6ac44e6f18e78b8857ef861b8dca0165fc7
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/data/date_b_mask.tif;667;648f72e848401c8374916f1cee6e7bf36ee76123dcb7dcd96511700b2c5478e2
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/materials/Report_template_5_4.docx;10688;d0ee68d0d4604f24e094145282910e8c9a2db073ea5de652a754b0d026ddd5ae
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/reference/date_a_sample.csv;41870;11e0c4ce7e9a29502f1930767108771002cd610cc7984282427517f35154d699
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/reference/date_b_sample.csv;41845;bad5cfa40ae5a17081ae7728d40e918ee206d6c87e0746fc36c0c5e71c63e6ca
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/reference/zones.gpkg;98304;b7cdd7eb0289a6425a82cf42b657b1cce347ab43454d8d25c07596f2ec29d057
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/days23/sample_assessment.py;4546;8cb146f5f3c66ef5b98dddbe715f6917fb7afd0bf26fd56e6b27d62d89c994e3
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/run_qgis.cmd;753;ccb6b5e2f379641c1da497efcb954a25c38e7a316a66b32dc0d194c096549969
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Начните здесь.txt;4042;c6411615254e74857f69cd81c02621b04d3983f32387b07085bd56bce81bee1b
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.3/polygon.py;9992;422f75ae884266d520abb86940bb454fe46d65eadf5235ad4cbde25e06467c61
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.3/Методические указания 5.3.docx;29773;485938761d3c6151a194a35cc9238ea3d0f4e44bc95c123615c34b57290677fe
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.3/Пересчитать.cmd;138;aa45ddfb3d87d36087168aafd297163d5a6b26127c31c91e86dc9004088e2f45
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.3/Практика 5.3.qgz;7134;f6a78ae8dcff25c01097fdbe30762cbc9a23c0b30072fd79416a7dc8b31142b5
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.3/Шаблон отчёта 5.3.docx;37666;880b08654b1eec7099ad165d59a31ec94710ccbf0443852662e06c2b4a442dc6
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.4/polygon.py;12043;a0fe75748b0d1177d21280894c3ecd1b316bfaefec38590f3546a1955d0e1ac2
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.4/Методические указания 5.4.docx;31246;d5c6fc722b9cddde97cceb649e9d422fb5f8cfa2ddac81a684e3e48bdebbacd6
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.4/Пересчитать.cmd;138;aa45ddfb3d87d36087168aafd297163d5a6b26127c31c91e86dc9004088e2f45
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Полигон 5.4/Практика 5.4.qgz;20273;fffb75b94330daef442e70cbe9ac5500b91ab1a0c05465bb8766900da08ff0e6
+Комплект студенту — практики 5.3 и 5.4/DGTU_practice_5_3_5_4/Проверить окружение.cmd;142;9b0c5cd124a961223bc6a387ab397a08a3cd6dad408aeefa7e8ae9c30d2aa67b
+Лекция 3.1.pdf;6193776;37e103f1bfe5e65b20afb98cf1516935f3817fd38a6e168e5e537337b0aab5b3
+Лекция 5.1 — Презентация с инфографикой.pdf;437025;6fa719e240765a6ee34d57660456bb83ab318601f15fc203d8585f6b9406974a
+Лекция 5.2 — Презентация с инфографикой.pdf;538229;6063d0204d34f3f28f686f0382c398a5fefadab60c5ed63241af50871d75ba17
+Лекция 6.1 — Презентация с инфографикой.pdf;371944;9941e57307961d23244548b3ea94ae1a9fd6bea9debf430cf3170f293633eb44
+Мануал студента — настройка спутниковой лаборатории.docx;39822;62f1b1f8b0c22dbc58fc0265d5ced219f73f8c45aae93bcf76c9302c5f56be64
+Методические рекомендации — практика 6.2.docx;37315;3b38c35633d81ea061efd2efd0e862d45b7ebd6a5023250b5f42eba63a11da01
+Методические рекомендации — практика 6.3.docx;38829;e53ad58315a01d861339cb95ecd29a0e9d50df66870c954506c53fc221279c49
+Метрики детекции.pdf;2261955;73410b40dbbd74813ec81912686b2a4b3279107d5530286d6f185b625f771878
+Практика 3.3.pdf;3801976;a6af51d73e618eaf1442325ad88f09bef1c6f84a34bab561d34b19434de01d18
+Сегментация изображений.pdf;538734;4868e85b83077be40ae3fca04dc253e96f412a55fa21149b600ded82cbb8077c
+Студенческий комплект — практика 6.2/DGTU_6_2/README.md;8896;ebb05a8213163a456b86362f7851fc42cac7593a396dea0748a30457fca22df4
+Студенческий комплект — практика 6.2/DGTU_6_2/dvc-storage/files/md5/9c/93a2ae8dab3ab0e56077a1e8ec3f2a;131564;cf18c27107ab4da5f391b6f8aa2200c2b818b4b3b8ceaf240dd6fd735c06faf3
+Студенческий комплект — практика 6.2/DGTU_6_2/dvc-storage/files/md5/b4/1ed9aea729fc1e7628f927061671c0.dir;222;4a38643e14b0811fb54bb68b1f0dafa5cd14d8e3ed1223ddc9dc3a015a74bc88
+Студенческий комплект — практика 6.2/DGTU_6_2/dvc-storage/files/md5/c6/cf06b175f1520e885e2a423a417987;653;30f6b500312a81b0825658d1f27d56ef11b0c0d472a2565a4fceee8048bec2d5
+Студенческий комплект — практика 6.2/DGTU_6_2/dvc-storage/files/md5/d0/a465291f61d30d14f4be9e4ff07865;436;fceb61b8657b38d13498deeb2fb6a127683aa5b0b19263876517a1c499e11b86
+Студенческий комплект — практика 6.2/DGTU_6_2/mlflow-ui.cmd;455;1a349320ecf2e2fe8d2a9bfd85e4e14bc495e1657bd232171e56e6ee1805bd34
+Студенческий комплект — практика 6.2/DGTU_6_2/python-lab.cmd;651;2c3ec0f81b499eac6189db1e85da0a81dbb14ae342899d502d124db4c8cda411
+Студенческий комплект — практика 6.2/DGTU_6_2/requirements-windows.lock.txt;2828;61f4fbaa7c79ca816d8f6d4cf0ce8188efa7ce9c568cc06346831721755c4e28
+Студенческий комплект — практика 6.2/DGTU_6_2/setup.cmd;1364;970dd4f011bbc1298a5197c5c32a3e53c7404b6191116320e16cc57c9aa23559
+Студенческий комплект — практика 6.2/DGTU_6_2/starter.bundle;10021;e736c7dbbe20f0d77fe5b982488ec3a874d9cd797d495d4c7d28d38d5ef938de
+Студенческий комплект — практика 6.2/DGTU_6_2/Методические рекомендации — практика 6.2.docx;42389;910f3d622f1ff4d473f3c9eb1e030311c325178272eb6fedd1b1b32893e85235
+Студенческий комплект — практика 6.2/DGTU_6_2/Шаблон отчёта — практика 6.2.docx;38975;0b9a4e029fff5d37361418a96fd7fc50faaa2451a71b80a3a492b47bcfe733e4
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/README.md;2891;437e3c1fba97e4a1ec55af644b59ca5b5876a6ba1b238976d8fa41e2d1cb0a51
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/THIRD_PARTY.md;851;d9837af92964425ef6a1b0632863af32cb6128ee9db60b28eeaaeae3eea07675
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/Dockerfile;541;7df36ab37747fda3c59a223fd6ac8143b9b8992758a6b71e226288dfa2e7ea78
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/assets/panel.js;11676;4438463561e0a59d702ca48c0507d2e696f8777e66498f527a31ed746c7b7387
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/assets/style.css;6742;303402611c58fd18f725938c0435f419d1b75f400ed820c093bee15b7c644866
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/classifier.py;768;3497345eaed511800b0469977023b1f58c5e4f05efa6dbd4d3f19ddfa2d8031b
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/data/manifest.json;496;851cb64820adc4312376a4296c053a6bf410397795c57b30796a9ef4d7b76d48
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/data/model.json;436;fceb61b8657b38d13498deeb2fb6a127683aa5b0b19263876517a1c499e11b86
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/data/scene.npz;130594;65b7aa057a4b6bbbfef3851b5745dfa98c2def72722d4e2b5694bab08aee9aac
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/index.html;7163;281b6eee4cafe4889035f0bd0031d878e3f57af4a568b684958b3297c1045088
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/requirements.txt;315;96fb43d8f816a47679e8d9535df541983ed06268f9d025a36febd5e36eb5bb94
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/app/service.py;7459;b2553c59f68122be384919b5c429842ab60fb046dc3e9e991279c263a7ddb53d
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/client.cmd;97;5b687982ce03387d0b204dac08b48d22422b832e3ae539c59cc17a26d6444192
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/client.py;3075;7006dcdb93c671b41e5cfd1c2f6f15e0b18676b1af95b9860aa87f795665ea5c
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/compare_masks.py;1267;6773f106c5ffbafb38d6ce8bb3443579cbd901d779c2883ca96fc8df7ad7295d
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/start.cmd;917;b403fc257ab676bba3b95b75101ef27464332a56b54a5402e0169474c5284f7f
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/video/demo-6.3.mp4;3348409;1c1c5995a40361199a8c601b4107be8bb3010ec481c6701ba86caadc8bc41f13
+Студенческий комплект — практика 6.3 — Windows x64 офлайн/DGTU_6_3/video/demo-6.3.srt;2500;91d5325b72efa2995e778ae14d0c8b8eb9e7e92b3905e9961bdcf0752a8e2ebf
+Темы проектов.docx;16892;1e63a53feac72ecb48afa3f92d7df3264475764ab0b397d9aa9a671608e6e189
+Шаблон отчёта — практика 6.2.docx;38975;0b9a4e029fff5d37361418a96fd7fc50faaa2451a71b80a3a492b47bcfe733e4
+Шаблон отчёта — практика 6.3.docx;31911;e1bbe11f858216b6e634be6dcc6f2e57bcb798397a0bd9c0991390c46297f8c0

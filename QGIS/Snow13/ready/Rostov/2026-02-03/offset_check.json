@@ -1,0 +1,35 @@
+{
+  "cells": 580800,
+  "archive_v1_diff_with_SCL_4_5_11": 0,
+  "archive_v1_diff_with_SCL_4_5_6_11": 2816,
+  "archive_v2_diff_with_wrong_offset": 0,
+  "archive_v2_diff_with_correct_offset": 315200,
+  "swir_negative_if_wrong": 357153,
+  "from_saved_excluded_to_v2_snow": 295761,
+  "matrix_saved_v2_rows_corrected_v2_cols": [
+    [
+      307,
+      0,
+      0,
+      0
+    ],
+    [
+      1482,
+      206222,
+      0,
+      3730
+    ],
+    [
+      1251,
+      295761,
+      57083,
+      4687
+    ],
+    [
+      8117,
+      172,
+      0,
+      1988
+    ]
+  ]
+}

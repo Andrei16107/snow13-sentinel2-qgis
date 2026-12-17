@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "S1",
+        "territory": "Сьерра-Невада, склон Велеты",
+        "name": "Нижний склон",
+        "area_km2": 1.04,
+        "median_elevation_m": 2284,
+        "mgrs_tile": "T30SVG",
+        "first_scene": "S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605",
+        "catalog_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.422,
+              37.0815
+            ],
+            [
+              -3.407,
+              37.0815
+            ],
+            [
+              -3.407,
+              37.0885
+            ],
+            [
+              -3.422,
+              37.0885
+            ],
+            [
+              -3.422,
+              37.0815
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "S2",
+        "territory": "Сьерра-Невада, склон Велеты",
+        "name": "Средний склон",
+        "area_km2": 0.96,
+        "median_elevation_m": 2675,
+        "mgrs_tile": "T30SVG",
+        "first_scene": "S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605",
+        "catalog_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.404,
+              37.068
+            ],
+            [
+              -3.391,
+              37.068
+            ],
+            [
+              -3.391,
+              37.0755
+            ],
+            [
+              -3.404,
+              37.0755
+            ],
+            [
+              -3.404,
+              37.068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone": "S3",
+        "territory": "Сьерра-Невада, склон Велеты",
+        "name": "Верхний склон",
+        "area_km2": 1.11,
+        "median_elevation_m": 2927,
+        "mgrs_tile": "T30SVG",
+        "first_scene": "S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605",
+        "catalog_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250519T105711_N0511_R094_T30SVG_20250519T150605"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.386,
+              37.052
+            ],
+            [
+              -3.372,
+              37.052
+            ],
+            [
+              -3.372,
+              37.06
+            ],
+            [
+              -3.386,
+              37.06
+            ],
+            [
+              -3.386,
+              37.052
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

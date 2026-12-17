@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Снег на Велете и в Ростове-на-Дону</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ef;color:#152d36;font:16px/1.4 system-ui,Arial}main{max-width:1500px;margin:auto;padding:20px 3.3% 28px}
+header,.line,nav,.legend,.both,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(24px,3.1vw,42px);letter-spacing:-.035em;line-height:1.15}h2{font-size:19px}
+header{padding-bottom:18px;border-bottom:1px solid #bac4c5}.k{color:#426670;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:5px}
+nav{padding:14px 0;justify-content:flex-start;gap:6px}button,select{font:inherit;font-size:15px;color:inherit;padding:8px 13px;border:1px solid #b6c3c4;background:#fff;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:#006a84}button[aria-pressed=true]{background:#153740;border-color:#153740;color:white}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}figcaption{display:flex;justify-content:space-between;align-items:center;min-height:43px;gap:6px;padding-bottom:6px}
+select{max-width:100%;font-weight:600}canvas{width:100%;display:block;cursor:crosshair;background:#d3dadb;aspect-ratio:1.4}
+.legend{justify-content:flex-start;gap:6px 18px;font-size:13px}.legend i{width:14px;height:12px;display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px}
+.line{padding:10px 0;gap:10px}.bar{display:flex;align-items:center;font-size:14px;gap:9px;flex-wrap:wrap}input{accent-color:#086d81}#alpha{width:90px}
+#info{background:#123640;color:white;display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:15px;padding:14px 18px;font-size:15px}#info small{color:#aacbd0;display:block;margin-bottom:2px}#info b{font-size:17px}#summary{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:20px 0}#summary p{margin:9px 0;color:#446069}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #cbd3d2}td:first-child,th:first-child{text-align:left}.active{background:#d9eeef}#explain{margin:5px 0 8px;font-size:15px;color:#28515b}.foot{border-top:1px solid #b6c3c4;padding-top:14px;font-size:12px;color:#4a666c;overflow-wrap:anywhere}
+@media(min-width:1100px){.both{margin:auto;max-width:min(100%,133vh)}canvas{aspect-ratio:1.19}}
+@media(max-width:850px){.both,#summary{grid-template-columns:1fr}#info{grid-template-columns:1fr 1fr}#info div:last-child{grid-column:1/-1}select{font-size:14px}canvas{aspect-ratio:1.3}.bar{font-size:13px}#summary{gap:15px}}
+</style>
+<main>
+<header><div><div class="k">ДГТУ &nbsp; / &nbsp; Тема 13 &nbsp; / &nbsp; Sentinel-2 L2A</div><h1 id="title">Снежный покров на Велете</h1></div>
+<div class="bar"><label for="example">Примеры</label><select id="example"><option value="">Выберите участок</option><option value="2025-05-12,217,116">Снег у порога</option><option value="2025-05-12,94,282">Смешанная ячейка</option><option value="2025-06-06,258,235">Край пятна на грунте</option><option value="2025-05-19,277,214">Снег среди соседей</option><option value="2025-05-29,184,171">Облако в S2</option><option value="2025-05-29,189,167">Облачная тень в S2</option><option value="2026-02-03,396,469">Тёмная вода в Дону</option><option value="2026-02-03,681,591">Поправка в Ростове</option></select></div></header>
+<nav id="dates"><button data-d="2025-05-12">12 мая</button><button data-d="2025-05-19">19 мая</button><button data-d="2025-06-06">6 июня</button><button data-d="2025-05-29">29 мая · облака</button><button data-d="2026-02-03">Ростов · 3 февраля 2026</button></nav>
+<div class="both">
+<figure><figcaption><select aria-label="Левый слой" id="ls"></select><span id="leftLabel"></span></figcaption><canvas id="lc" aria-label="Левая карта"></canvas></figure>
+<figure><figcaption><select aria-label="Правый слой" id="rs"></select><div class="bar"><label for="alpha">Маска</label><input id="alpha" type="range" min="0" max="100" value="84"></div></figcaption><canvas id="rc" aria-label="Правая карта"></canvas></figure>
+</div>
+<div class="line"><div id="legend" class="legend"></div><div class="bar"><label><input type="checkbox" id="boxes" checked> Зоны</label><button id="minus" aria-label="Уменьшить">−</button><span id="zoom">1×</span><button id="plus" aria-label="Увеличить">+</button><button id="reset">Весь снимок</button></div></div>
+<div id="info">Читаю локальные снимки…</div><p id="explain">Щёлкните на карте, чтобы сверить ячейку. Кнопка «+» приближает выбранную точку. Строки и столбцы считаются от нуля.</p>
+<div id="summary"><div><h2>Доля снега в трёх зонах Велеты</h2><p>Для каждой зоны использованы одни и те же пригодные ячейки на трёх датах. Щёлкните по строке, чтобы приблизить зону.</p><table><thead><tr><th>Зона</th><th>Ячеек</th><th>12.05</th><th>19.05</th><th>06.06</th></tr></thead><tbody id="tab"></tbody></table></div>
+<div><h2 id="storyTitle"></h2><p id="story"></p><p>За основу взят индекс NDSI по B03 и B11. Шаг маски 20 м. Спорные и закрытые ячейки исключены. Проценты показывают долю ячеек маски среди пригодных.</p></div></div>
+<div class="foot"><span id="source"></span><span>Contains modified Copernicus Sentinel data 2025, 2026.</span></div>
+</main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id), scenes=D.scenes,fmt=v=>v.toFixed(2).replace('.',',');
+const titles={rgb:'Снимок TCI',state:'v3 · итоговая маска',v1:'v1 · одинаковые входы',v2:'v2 · одинаковые входы',v1_saved:'v1 · архив Ростова',v2_saved:'v2 · архив с ошибкой',scl:'Классы SCL',raw:'NDSI ≥ 0,40 без фильтра',change:'Изменения с мая по июнь'};
+const pal=['#3c474d','#06b5ed','#766c89','#ff9a24'],cls=['Без снега','Снег','Исключено','Проверить'];
+const changes=['Без снега на концах периода','Снег на обе даты','Исчез','Появился','Исключено'],cp=['#434f4b','#1776b8','#fd8f32','#1bbb8d','#796284'];
+let current,meta,F,raw,box,xi,yi,z=1,version=0,cache={},ranges=[],ready=false;
+async function unpack(s,wide=false){let raw=Uint8Array.from(atob(s),c=>c.charCodeAt(0));let b=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return wide?new Int16Array(b):new Uint8Array(b)}
+function setStory(){
+let city=current.startsWith('2026'),cloud=current==='2025-05-29';
+$('title').textContent=city?'Ростов-на-Дону · 3 февраля 2026':'Велета · '+current.split('-').reverse().join('.');
+$('source').textContent=meta.product+'   /   EPSG:'+meta.epsg;
+$('storyTitle').textContent=city?'Что произошло со старой маской':cloud?'Почему 29 мая нет в таблице':'Сильнее всего снизилась доля снега в S2';
+$('story').textContent=city?'При повторном вычитании 0,1 архивная v2 теряла наблюдения. Слева выберите «v2 · архив с ошибкой», справа «v2 · одинаковые входы». Это изолирует влияние одной поправки. Таблица слева относится только к Велете.':cloud?'В зоне S2 пригодны всего 183 из 2 409 ячеек. Облака и тени закрыли большую часть площадки. Сравните простой порог с v3 и исходным снимком.':'В зоне S2 доля снега упала с 51,27% до 8,85%. В верхней зоне S3 к 6 июня ещё покрыто снегом 54,75% общей пригодной площади. Даты относятся к 2025 году.';
+$('tab').innerHTML=['S1','S2','S3'].map((k,j)=>{let a=D.ratios.filter(t=>t[1]===k);return '<tr data-idx="'+j+'" style="cursor:pointer"><th>'+k+'</th><td>'+a[0][2]+'</td>'+a.map(t=>'<td class="'+(current===t[0]?'active':'')+'" title="'+t[3]+' / '+t[2]+'">'+fmt(t[4])+'%</td>').join('')+'</tr>'}).join('');
+}
+async function setDate(day,x,y,zoom=1,left='rgb',right='state'){
+let rev=++version;ready=false;$('info').textContent='Загружаю слои…';
+const t=scenes[day],arr={};
+await Promise.all(Object.entries(t.images).map(async ([k,v])=>arr[k]=await unpack(v,k==='ndsi')));
+let rgb=await unpack(t.rgb);if(rev!==version)return;
+meta=t;current=day;F=arr;raw=rgb;cache={};z=zoom;xi=x??Math.floor(meta.w/2);yi=y??Math.floor(meta.h/2);
+for(let btn of $('dates').children)btn.setAttribute('aria-pressed',btn.dataset.d===day);
+for(let id of ['ls','rs']){$(id).innerHTML=Object.keys(titles).filter(k=>k==='rgb'||F[k]).map(k=>'<option value="'+k+'">'+titles[k]+'</option>').join('');$(id).value=id==='ls'?left:right}
+ranges=[];if(F.zone){for(let j=1;j<=3;j++){let a=meta.w,b=meta.h,c=0,d=0;F.zone.forEach((k,i)=>{if(k===j){const x=i%meta.w,y=Math.floor(i/meta.w);a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+1);d=Math.max(d,y+1)}});ranges.push([a,b,c,d])}}
+$('boxes').disabled=!F.zone;ready=true;setStory();render()
+}
+function source(key) {
+let op=+$('alpha').value/100;if(cache[key]&&cache[key].op===op)return cache[key].canvas;
+let im=document.createElement('canvas');im.width=meta.w*2;im.height=meta.h*2;
+const ctx=im.getContext('2d'),imdata=ctx.createImageData(im.width,im.height),out=imdata.data,n=im.width*im.height;
+let palette=key==='change'?cp:pal,colors=palette.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+for(let j=0;j<n;j++){
+ const sq=Math.floor(j/(2*im.width))*meta.w+((j%im.width)>>1),v=F[key]?.[sq],p=key==='scl'?D.scl[v][1]:colors[v===255?4:v];
+ const t=key==='rgb'?0:key==='scl'?1:key!=='change'&&v===0?0:op;
+ for(let k=0;k<3;k++)out[4*j+k]=t?p[k]*t+raw[k*n+j]*(1-t):raw[k*n+j];out[4*j+3]=255;
+}
+ctx.putImageData(imdata,0,0);cache[key]={canvas:im,op};return im
+}
+function draw(id,key){
+ const cv=$(id),W=cv.width=1400,H=cv.height=Math.round(W*cv.clientHeight/cv.clientWidth),ctx=cv.getContext('2d');
+ const sc=Math.min(W/meta.w,H/meta.h)*z;
+ const limit=(d,b,Q)=>b*sc<Q?(Q-b*sc)/2:Math.min(0,Math.max(Q-b*sc,Q/2-(d+.5)*sc));
+ const x=limit(xi,meta.w,W),y=limit(yi,meta.h,H);
+ cv.pos={x,y,sc};ctx.fillStyle='#172b33';ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=z<2;ctx.drawImage(source(key),x,y,meta.w*sc,meta.h*sc);
+ const label=(s,x,y,size=28)=>{ctx.font='bold '+size+'px Arial';ctx.lineWidth=7;ctx.strokeStyle='#0a232c';ctx.strokeText(s,x,y);ctx.fillStyle='white';ctx.fillText(s,x,y)};
+ if($('boxes').checked)ranges.forEach(([a,b,c,d],j)=>{ctx.strokeStyle='#182f3a';ctx.lineWidth=7;ctx.strokeRect(x+a*sc,y+b*sc,(c-a)*sc,(d-b)*sc);ctx.lineWidth=4;ctx.strokeStyle='#ffda53';ctx.strokeRect(x+a*sc,y+b*sc,(c-a)*sc,(d-b)*sc);label('S'+(j+1),x+a*sc+4,y+b*sc-10,34)});
+ const xx=x+(xi+.5)*sc,yy=y+(yi+.5)*sc;
+ for(let color of ['#08242f','white']){ctx.strokeStyle=color;ctx.lineWidth=color==='white'?3:7;ctx.beginPath();ctx.arc(xx,yy,Math.max(12,.76*sc),0,2*Math.PI);ctx.stroke()}
+ let scale=[5000,2000,1000,500,200,100,50,20].find(v=>sc*v/20<=260)||20;
+ ctx.fillStyle='#132632bb';ctx.fillRect(18,H-84,Math.max(125,scale*sc/20+32),65);label(scale>=1000?scale/1000+' км':scale+' м',34,H-49,26);ctx.fillStyle='white';ctx.fillRect(34,H-39,scale*sc/20,5);label('↑ С',W-93,49,29)
+}
+function render(){
+ if(!ready)return;let a=$('ls').value,b=$('rs').value;
+ draw('lc',a);draw('rc',b);$('zoom').textContent=z+'×';$('minus').disabled=z<=1;$('plus').disabled=z>=16;
+ let i=xi+yi*meta.w,n=F.ndsi[i],s=F.scl[i],r=F.reason[i];
+ let txt=k=>k==='rgb'?'TCI':k==='scl'?'SCL '+s:k==='change'?changes[F.change[i]===255?4:F.change[i]]:cls[F[k][i]];
+ $('leftLabel').textContent=txt(a);
+ $('info').innerHTML='<div><small>Столбец '+xi+' · строка '+yi+(F.zone?.[i]?' · S'+F.zone[i]:'')+'</small><b>NDSI '+(n===-32768?'нет данных':(n/10000).toFixed(4).replace('.',','))+'</b><br>X '+(meta.bounds[0]+xi*20+10)+' · Y '+(meta.bounds[3]-yi*20-10)+'</div><div><small>Справа · '+txt(b)+'</small><b>SCL '+s+'</b><br>'+D.scl[s][2]+'</div><div><small>Решение v3'+(F.common?(F.common[i]?' · в сравнении дат':' · вне сравнения дат'):'')+'</small><b>'+cls[F.state[i]]+'</b><br>'+D.qa[r]+'</div>';
+ let change=[a,b].includes('change'), keys=change?cp:pal, labs=change?changes:cls;
+ $('legend').innerHTML=keys.map((p,i)=>'<span><i style="background:'+p+'"></i>'+(i===0&&!change?'Без снега · виден снимок':labs[i])+'</span>').join('');
+ if([a,b].includes('scl'))$('legend').innerHTML+='<span>Код SCL — под картой</span>'
+}
+for(let cv of [$('lc'),$('rc')])cv.onclick=e=>{if(!ready)return;let box=cv.getBoundingClientRect(),p=cv.pos;let x=Math.floor(((e.clientX-box.left)/box.width*cv.width-p.x)/p.sc),y=Math.floor(((e.clientY-box.top)/box.height*cv.height-p.y)/p.sc);if(x<0||y<0||x>=meta.w||y>=meta.h)return;xi=x;yi=y;render()};
+$('dates').onclick=e=>{if(e.target.dataset.d){$('example').value='';let keep=current?.startsWith('2025')&&e.target.dataset.d.startsWith('2025');setDate(e.target.dataset.d,keep?xi:null,keep?yi:null,keep?z:1)}};
+$('tab').onclick=async e=>{let row=e.target.closest('tr');if(!row)return;if(!F.zone)await setDate('2025-05-19');let [a,b,c,d]=ranges[+row.dataset.idx];xi=(a+c)>>1;yi=(b+d)>>1;z=4;render()};
+$('example').onchange=()=>{if(!$('example').value)return;let [d,x,y]=$('example').value.split(',');setDate(d,+x,+y,8,+x===681?'v2_saved':'rgb')};
+$('plus').onclick=()=>{z=Math.min(16,z*2);render()};$('minus').onclick=()=>{z=Math.max(1,z/2);render()};$('reset').onclick=()=>{z=1;xi=meta.w>>1;yi=meta.h>>1;render()};
+for(let k of ['ls','rs','alpha','boxes'])$(k).oninput=render;
+window.addEventListener('resize',render);
+setDate('2025-05-19').catch(()=>{$('info').textContent='Откройте файл в актуальной версии Chrome, Edge или Яндекс Браузера. Для просмотра слоёв также подходит проект Snow.qgz.'})
+</script></html>

@@ -1,0 +1,7 @@
+{
+  "ndsi_snow": 0.40,
+  "ndsi_supported": 0.35,
+  "ndsi_review": 0.30,
+  "green_snow_min": 0.12,
+  "green_supported_min": 0.15
+}

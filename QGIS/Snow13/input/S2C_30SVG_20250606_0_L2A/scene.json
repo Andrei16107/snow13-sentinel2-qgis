@@ -1,0 +1,22 @@
+{
+  "product": "S2C_MSIL2A_20250606T105641_N0511_R094_T30SVG_20250606T140657",
+  "source": "Element 84 Earth Search v1, вырезка из Sentinel-2 L2A COG",
+  "catalog": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30SVG_20250606_0_L2A",
+  "copernicus_catalog": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250606T105641_N0511_R094_T30SVG_20250606T140657",
+  "asset_urls": {
+    "B03": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/6/S2C_30SVG_20250606_0_L2A/B03.tif",
+    "B11": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/6/S2C_30SVG_20250606_0_L2A/B11.tif",
+    "SCL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/6/S2C_30SVG_20250606_0_L2A/SCL.tif",
+    "TCI": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/VG/2025/6/S2C_30SVG_20250606_0_L2A/TCI.tif"
+  },
+  "scale": {
+    "B03": 0.0001,
+    "B11": 0.0001
+  },
+  "offset": {
+    "B03": 0,
+    "B11": 0
+  },
+  "earthsearch_boa_offset_applied": true,
+  "attribution": "Contains modified Copernicus Sentinel data 2025."
+}

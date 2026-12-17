@@ -1,0 +1,8 @@
+# Keep the packaged files byte-for-byte identical across platforms.
+/QGIS/Snow13/** -text
+/presentation/** -text
+/Snow13_Refactored.html -text
+/START_HERE.txt -text
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/README.md text eol=lf

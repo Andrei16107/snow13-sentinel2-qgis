@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Картирование снежного покрова • Велета и Ростов-на-Дону</title>
+<style>@@FILE:styles/slides.css@@</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="stage">
+<section id="cover" class="slide dark active">
+  <img class="vista" src="@@FILE:data/asset-07.uri@@" alt="Рельеф Сьерра-Невады по модели высот и данным Sentinel-2, 12 мая 2025 года">
+  <div class="opening">
+    <div class="opener"><span>ДГТУ &nbsp; / &nbsp; Тема № 13</span><span>Sentinel-2 L2A</span></div>
+    <h1 data-edit>Картирование<br>снежного покрова</h1>
+    <p data-edit>Как менялась площадь снега на склоне Велеты?</p>
+  </div>
+  <footer>Сьерра-Невада, Испания &nbsp; · &nbsp; 12 мая — 6 июня 2025 года</footer>
+  <aside>Мы следили за тремя участками на склоне горы Велета в Испании. Сначала покажем, как выделяли снег, затем сравним площади на трёх датах и разберём снимок, где помешали облака. Рельеф на обложке построен по модели высот с наложением спутникового снимка.</aside>
+</section>
+
+<section id="mask" class="slide">
+  <div class="mask-copy">
+    <p class="meta">Велета, Испания &nbsp; / &nbsp; 2025</p>
+    <h2 class="display" data-edit>Граница<br>снега</h2>
+    <p class="lead" data-edit>Снег выделили по индексу NDSI и карте классов SCL. Сдвиньте линию, чтобы сравнить снимок слева с маской справа.</p>
+    <div class="switch dates" id="firstDates" aria-label="Дата снимка Велеты"><button data-key="2025-05-12">12 мая</button><button data-key="2025-05-19">19 мая</button><button data-key="2025-06-06">6 июня</button></div>
+    <p id="whyDate"></p>
+    <div class="legend vertical"><span class="snow">Снег</span><span class="omit">Исключено</span><span class="review" id="firstReviewKey" hidden>Спорные участки</span></div>
+    <button id="firstReview" type="button" aria-pressed="false" aria-controls="firstView">Спорные участки</button>
+    <p class="review-note" id="firstReviewNote" hidden>Не входят в расчёт доли снега.</p>
+  </div>
+  <div class="map-area compare" id="firstView" aria-label="Снимок Велеты и маска снега"></div>
+  <footer><a id="firstSource" target="_blank" rel="noopener"></a> &nbsp; · &nbsp; Маска v3, ячейка 20 × 20 м</footer>
+  <aside>Смотрим, как бирюзовая граница повторяет очертания белых пятен. По умолчанию спорный слой скрыт. Чтобы его увидеть, нажмите «Спорные участки». Эти ячейки не входят в расчёт доли снега. Даты можно переключать, сохраняя масштаб. Везде используется одна и та же область и один алгоритм.</aside>
+</section>
+
+<section id="city" class="slide dark">
+  <h2 data-edit>Снег в Ростове-на-Дону</h2>
+  <div class="city-map compare" id="cityView" aria-label="Исходный снимок Ростова и маска"></div>
+  <div class="city-copy">
+    <div id="cityDates" class="city-dates" role="group" aria-label="Выбор фрагмента Ростова">
+      <button data-key="2023-02-09"><strong>9 февраля 2023</strong><span>Поля и застройка</span></button>
+      <button data-key="2020-02-15"><strong>15 февраля 2020</strong><span>Берега Дона</span></button>
+      <button data-key="2018-03-12"><strong>12 марта 2018</strong><span>Проталины</span></button>
+    </div>
+    <p id="cityReason" aria-live="polite"></p>
+    <p id="cityFraction"></p>
+    <div class="switch" id="cityMode" aria-label="Вариант маски Ростова">
+      <button data-key="overlay">С проверками (v3)</button><button data-key="raw">Только порог</button>
+    </div>
+  </div>
+  <div class="legend" id="cityLegend"><span class="snow">Снег</span><span class="review">Спорные участки</span><span class="omit">Исключено</span></div>
+  <footer><a id="citySource" target="_blank" rel="noopener"></a> &nbsp; · &nbsp; Три разных участка города</footer>
+  <aside>У каждого кадра свои границы и свой год. Доля относится к пригодной части выбранного фрагмента. На воде надёжность одного порога особенно низкая. Откройте 15 февраля и переключитесь на «Только порог». Затем верните v3. Оранжевые ячейки обозначают расхождение признаков. В долю снега они не входят.</aside>
+</section>
+
+<section id="zones" class="slide">
+  <div class="map-area compare" id="zoneMap" aria-label="Границы участков S1, S2 и S3 на Велете"></div>
+  <div class="zone-copy">
+    <p class="meta">Велета &nbsp; / &nbsp; Май и июнь 2025</p>
+    <h2 class="display" data-edit>Три участка<br>на склоне</h2>
+    <p data-edit>Выбрали три участка на разной высоте. Для каждой даты считаем снег по одним и тем же ячейкам, которые видны на всех трёх снимках.</p>
+    <div class="switch dates" id="zoneDates" aria-label="Дата статистики по зонам"><button data-key="2025-05-12">12 мая</button><button data-key="2025-05-19">19 мая</button><button data-key="2025-06-06">6 июня</button></div>
+    <table class="zone-table">
+      <thead><tr><th>Участок</th><th>Ячейки под снегом</th><th>Доля</th></tr></thead>
+      <tbody id="zoneRows" aria-live="polite"></tbody>
+    </table>
+    <p id="zoneExample" class="caption"></p>
+    <p class="legend zone-legend"><span class="snow">Снег</span><span class="omit">Вне сравнения</span><span>Ячейка 400 м²</span></p>
+  </div>
+  <footer>Границы участков одинаковы на всех датах &nbsp; · &nbsp; Ячейки с облаками, тенями и спорным результатом не сравниваем</footer>
+  <aside>На склоне выделили нижнюю, среднюю и верхнюю зоны. Границы одинаковы во все даты. Числа в столбце «Под снегом» показывают количество снежных ячеек из общего числа сравнимых ячеек. У каждой зоны свой знаменатель. Внутри контуров бирюзовым выделен снег на общей площади, фиолетовым — ячейки вне сравнения. Одна ячейка занимает 400 квадратных метров.</aside>
+</section>
+
+<section id="trend" class="slide">
+  <h2 data-edit>На среднем склоне доля снега<br>сократилась сильнее всего</h2>
+  <p class="chart-sub">Снег на общей пригодной площади каждой зоны, %</p>
+  <figure class="plot"><svg viewBox="0 0 1770 553" role="img" aria-label="Доля снежного покрова в трёх зонах Велеты с 12 мая по 6 июня" xmlns="http://www.w3.org/2000/svg"><text x="66" y="491.0" text-anchor="end" fill="#62556e" font-size="26" font-weight="470" >0</text><path d="M94,482.0 H1437" stroke="#d4ccdc" stroke-width="2"/><text x="66" y="380.0" text-anchor="end" fill="#62556e" font-size="26" font-weight="470" >25</text><path d="M94,371.0 H1437" stroke="#d4ccdc" stroke-width="2"/><text x="66" y="269.0" text-anchor="end" fill="#62556e" font-size="26" font-weight="470" >50</text><path d="M94,260.0 H1437" stroke="#d4ccdc" stroke-width="2"/><text x="66" y="157.99999999999994" text-anchor="end" fill="#62556e" font-size="26" font-weight="470" >75</text><path d="M94,148.99999999999994 H1437" stroke="#d4ccdc" stroke-width="2"/><text x="66" y="46.99999999999994" text-anchor="end" fill="#62556e" font-size="26" font-weight="470" >100</text><path d="M94,37.99999999999994 H1437" stroke="#d4ccdc" stroke-width="2"/><text x="140" y="539" text-anchor="middle" fill="#362043" font-size="29" font-weight="540" >12 мая</text><text x="492.8" y="539" text-anchor="middle" fill="#362043" font-size="29" font-weight="540" >19 мая</text><text x="1400" y="539" text-anchor="middle" fill="#362043" font-size="29" font-weight="540" >6 июня</text><polyline points="140,65.87748851454819 492.8,74.03675344563544 1400,238.9218989280245" fill="none" stroke="#166f79" stroke-linejoin="round" stroke-width="5"/><circle cx="140" cy="65.87748851454819" r="12" fill="#166f79" stroke="#faf8fc" stroke-width="4"/><text x="140" y="41.87748851454819" text-anchor="middle" fill="#166f79" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">93,72</text><circle cx="492.8" cy="74.03675344563544" r="12" fill="#166f79" stroke="#faf8fc" stroke-width="4"/><text x="492.8" y="50.03675344563544" text-anchor="middle" fill="#166f79" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">91,88</text><circle cx="1400" cy="238.9218989280245" r="12" fill="#166f79" stroke="#faf8fc" stroke-width="4"/><text x="1400" y="214.9218989280245" text-anchor="middle" fill="#166f79" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">54,75</text><text x="1465" y="245.9218989280245" text-anchor="start" fill="#166f79" font-size="32" font-weight="650" >S3 · Верхний</text><polyline points="140,254.34331694233342 492.8,273.9928475637014 1400,442.70093875726417" fill="none" stroke="#772e95" stroke-linejoin="round" stroke-width="8"/><circle cx="140" cy="254.34331694233342" r="12" fill="#772e95" stroke="#faf8fc" stroke-width="4"/><text x="140" y="230.34331694233342" text-anchor="middle" fill="#772e95" font-size="34" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">51,27</text><circle cx="492.8" cy="273.9928475637014" r="12" fill="#772e95" stroke="#faf8fc" stroke-width="4"/><text x="492.8" y="249.9928475637014" text-anchor="middle" fill="#772e95" font-size="34" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">46,85</text><circle cx="1400" cy="442.70093875726417" r="12" fill="#772e95" stroke="#faf8fc" stroke-width="4"/><text x="1400" y="423.70093875726417" text-anchor="middle" fill="#772e95" font-size="34" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">8,85</text><text x="1465" y="439.70093875726417" text-anchor="start" fill="#772e95" font-size="32" font-weight="650" >S2 · Средний</text><polyline points="140,466.3624851602691 492.8,473.21487930352197 1400,482.0" fill="none" stroke="#695b78" stroke-linejoin="round" stroke-width="5"/><circle cx="140" cy="466.3624851602691" r="12" fill="#695b78" stroke="#faf8fc" stroke-width="4"/><text x="140" y="442.3624851602691" text-anchor="middle" fill="#695b78" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">3,52</text><circle cx="492.8" cy="473.21487930352197" r="12" fill="#695b78" stroke="#faf8fc" stroke-width="4"/><text x="492.8" y="449.21487930352197" text-anchor="middle" fill="#695b78" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">1,98</text><circle cx="1400" cy="482.0" r="12" fill="#695b78" stroke="#faf8fc" stroke-width="4"/><text x="1350" y="493.0" text-anchor="middle" fill="#695b78" font-size="30" font-weight="660" stroke="#faf8fc" stroke-width="9" paint-order="stroke">0,00</text><text x="1465" y="502.0" text-anchor="start" fill="#695b78" font-size="32" font-weight="650" >S1 · Нижний</text></svg></figure>
+  <div class="change"><span data-edit>За 25 дней на среднем участке площадь снега уменьшилась на <b>37,96 га</b>.</span><span class="muted">949 ячеек × 0,04 га</span></div>
+  <footer>Велета &nbsp; · &nbsp; 2025 &nbsp; · &nbsp; Точки соответствуют датам съёмки</footer>
+  <aside>Доля снега в S2 сократилась с 51,27 до 8,85 процента. Разность составляет 42,42 процентного пункта. К 6 июня внизу на общей площади снега не осталось. Вверху он всё ещё занимал больше половины. Между пролётами спутника данных нет, поэтому линии лишь соединяют наблюдения.</aside>
+</section>
+
+<section id="clouds" class="slide dark">
+  <div class="cloud-copy">
+    <p class="meta">Велета &nbsp; / &nbsp; 29 мая 2025</p>
+    <h2 data-edit>Облака закрыли почти весь участок S2</h2>
+    <p data-edit>Из-за облаков и теней в S2 для расчёта осталось 183 ячейки из 2 409. По этому фрагменту нельзя судить обо всей зоне, поэтому 29 мая нет на графике.</p>
+    <h3>Пригодная часть каждой зоны</h3>
+    <div class="barlist" aria-label="Пригодная доля зоны">
+      <div><span>S1</span><i><b style="width:26.90495%"></b></i><strong>26,90 %</strong></div>
+      <div><span>S2</span><i><b style="width:7.59651%"></b></i><strong>7,60 %</strong></div>
+      <div><span>S3</span><i><b style="width:97.62846%"></b></i><strong>97,63 %</strong></div>
+    </div>
+    <div class="switch" id="cloudMode" aria-label="Слой облачного снимка">
+      <button data-key="scl">Облака и тени (SCL)</button><button data-key="raw">Порог</button><button data-key="overlay">Маска v3</button>
+    </div>
+    <div id="cloudLegend" class="legend"></div>
+    <button class="jump detail-link" data-go="6">Увеличить фрагмент S2 в жёлтой рамке →</button>
+  </div>
+  <div class="map-area compare" id="cloudView" aria-label="Облачный снимок Велеты и выбранный слой"></div>
+  <footer>Copernicus Sentinel-2A &nbsp; · &nbsp; SCL показывает тип поверхности, облака и тени</footer>
+  <aside>На снимке 29 мая снег по-прежнему виден высоко на горе. В S2 облаками помечены 1 933 ячейки, облачной тенью ещё 238. Всего исключено 2 177, на проверку ушло 49. В пригодной части 4 снежные ячейки из 183. Полученные 2,19 процента относятся лишь к этим 7,32 га. Если принять закрытую площадь за бесснежную, можно сильно занизить долю снега.</aside>
+</section>
+
+<section id="issues" class="slide">
+  <h2 data-edit>Как облако и тень влияют на маску</h2>
+  <div id="issueTabs" class="switch" aria-label="Примеры помех">
+    <button data-key="cloud">Край облака</button><button data-key="shadow">Тень облака</button><button data-key="deep">Глубокая тень</button>
+  </div>
+  <div id="detailMaps">
+    <figure><figcaption>Цветной снимок</figcaption><div class="detail" id="patchRgb"></div></figure>
+    <figure><figcaption>Порог NDSI ≥ 0,40</figcaption><div class="detail" id="patchRaw"></div></figure>
+    <figure><figcaption>Классы SCL</figcaption><div class="detail" id="patchScl"></div></figure>
+    <figure><figcaption>Маска v3</figcaption><div class="detail" id="patchFinal"></div></figure>
+  </div>
+  <div class="evidence" aria-live="polite"><h3 id="issueTitle"></h3><p id="issueText"></p></div>
+  <p class="coords" id="issueLocation"></p>
+  <footer>Велета, S2 &nbsp; · &nbsp; 29 мая 2025 &nbsp; · &nbsp; Белая рамка отмечает одну и ту же ячейку 20 × 20 м</footer>
+  <aside>В зоне S2 порог показал снег в 41 ячейке. Карта SCL относит 26 из них к облакам и ещё 11 к облачным теням. В одной ячейке поверхность слишком тёмная. Остались три. Ещё одну снежную ячейку добавило правило для пограничного индекса при SCL 11. В таких местах у нас есть риск ошибки простого порога. Увидеть сквозь плотное облако и установить истинный класс по одному снимку нельзя.</aside>
+</section>
+
+<section id="mixed" class="slide dark">
+  <h2 data-edit>Что видно в одной ячейке</h2>
+  <p class="mixed-sub">Велета, S2 &nbsp; · &nbsp; 19 мая 2025 &nbsp; · &nbsp; Граница снежного пятна</p>
+  <div class="crop-mixed compare" id="mixMap" aria-label="Спорная ячейка на границе снега"></div>
+  <div class="cell-block">
+    <h3>Зелёный канал B03</h3>
+    <div id="fourPixels" aria-label="Значения отражения четырёх пикселей B03"><span>0,0748</span><span>0,0091</span><span>0,3572</span><span>0,0480</span></div>
+    <p>Четыре пикселя по 10 × 10 м</p>
+  </div>
+  <div class="mixed-copy">
+    <h3 data-edit>Снег или открытая земля?</h3>
+    <p data-edit>Индекс NDSI равен 0,488. Он выше порога, но из четырёх пикселей яркий только один.</p>
+    <p data-edit>По одному яркому пикселю нельзя назвать всю ячейку снегом. Поэтому она отмечена оранжевым и не входит в расчёт доли.</p>
+  </div>
+  <p class="formula">NDSI = (B03 − B11) / (B03 + B11)</p>
+  <p class="formula-text">Снег хорошо отражает зелёный свет (B03) и слабее отражает коротковолновое инфракрасное излучение (B11).</p>
+  <footer>Центр ячейки &nbsp; · &nbsp; 465 090 E, 4 103 310 N &nbsp; · &nbsp; UTM 30N</footer>
+  <aside>Разрешение B11 составляет 20 метров. Мы усредняем соответствующие четыре пикселя B03, чтобы совместить сетки. Среднее отражение в зелёном канале здесь равно 0,122275, в B11 — 0,0421. Сильный перепад внутри ячейки приводит к решению «проверить».</aside>
+</section>
+
+<section id="lab" class="slide">
+  <div id="inputScreen">
+    <h2 class="display" data-edit>Маска для нового снимка</h2>
+    <p class="lab-sub">Выберите GeoTIFF одной сцены Sentinel-2 L2A. Расчёт пройдёт на этом устройстве.</p>
+    <div class="input-grid">
+      <div id="drop">
+        <h3>Перетащите файлы сюда</h3>
+        <p id="fileNames">B03.tif, B11.tif, SCL.tif и при наличии TCI.tif</p>
+        <input type="file" accept=".tif,.tiff,.json" id="files" multiple hidden>
+        <button class="pick" id="pick">Выбрать файлы</button>
+        <div id="progressRow" hidden><progress max="100" value="0"></progress></div>
+        <div id="feedback" role="status" aria-live="polite"></div>
+      </div>
+      <div class="details">
+        <h3>Какие слои нужны</h3>
+        <dl><dt>B03</dt><dd>Зелёный канал, 10 м</dd><dt>B11</dt><dd>Инфракрасный канал, 20 м</dd><dt>SCL</dt><dd>Классы сцены, 20 м. Нужны для отбора облаков и теней.</dd><dt>TCI</dt><dd>Цветной снимок, 10 м. Без него виден чёрно-белый канал B03.</dd></dl>
+        <label for="calibration">Пересчёт в отражательную способность</label>
+        <select id="calibration"><option value="auto">Из метаданных TIFF или scene.json</option><option value="dn">DN / 10 000</option><option value="dn1000">(DN − 1 000) / 10 000</option></select>
+        <button id="run" class="primary" disabled>Рассчитать маску</button>
+      </div>
+    </div>
+<div id="snowPhotoTools">
+  <button type="button" id="snowPhotoPick">Открыть JPG / PNG</button>
+  <input type="file" id="snowPhotoFile" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+  <p id="snowPhotoStatus" role="status" aria-live="polite"></p>
+</div>
+  </div>
+<div id="snowPhotoScreen" hidden>
+  <header><h2 class="display">Загруженное фото</h2><button type="button" id="snowPhotoBack">Назад к GeoTIFF</button></header>
+  <figure id="snowPhotoFrame"><img id="snowPhotoImg" alt="Загруженное пользователем фото"><span>ПРЕДПРОСМОТР</span></figure>
+  <div id="snowPhotoMeta">
+    <div class="smTag">ГЕОЛОКАЦИЯ ФОТО</div>
+    <h3 id="snowPhotoPlace" aria-live="polite">Координаты не указаны</h3>
+    <p id="snowPhotoNote"></p>
+    <p class="smSmall" id="snowPhotoName"></p>
+    <p class="smSmall">Это предпросмотр. Для расчёта маски снега нужны отдельные каналы Sentinel‑2, а не JPG или PNG.</p>
+    <div id="snowPhotoButtons">
+      <button type="button" id="snowPhotoChange">Выбрать другое фото</button>
+      <button type="button" id="snowPhotoLocate" hidden>Повторить перелёт</button>
+      <button type="button" id="snowManualToggle" aria-expanded="false">Указать координаты</button>
+    </div>
+    <form id="snowManual" hidden>
+      <label>Широта<input id="snowLat" type="text" inputmode="decimal" placeholder="51.1694"></label>
+      <label>Долгота<input id="snowLon" type="text" inputmode="decimal" placeholder="71.4491"></label>
+      <button type="submit">Показать на глобусе</button><output id="snowManualError" role="status"></output>
+    </form>
+  </div>
+</div>
+  <div id="resultScreen" hidden>
+    <div class="result-head"><h2>Маска нового снимка</h2><button class="subtle" id="exportMask" title="GeoTIFF, 20 м. 1 — снег, 0 — без снега, 255 — нет оценки">Скачать маску GeoTIFF</button><button class="subtle" id="reset">Другой снимок</button></div>
+    <div id="uploadedArea"><div id="uploadedView" class="compare" aria-label="Загруженный снимок и рассчитанная маска"></div></div>
+    <div class="result-text">
+      <h3 id="newSource"></h3>
+      <div id="snowRasterOrigin"><span id="snowRasterName"></span><button type="button" id="snowRasterReplay" hidden>Повторить перелёт</button></div>
+      <div id="newStats"></div>
+      <div class="legend"><span class="snow">Снег</span><span class="review">Спорные участки</span><span class="omit">Исключено</span></div>
+    </div>
+  </div>
+  <footer>Локальный расчёт &nbsp; · &nbsp; Геопривязка WGS 84 / UTM &nbsp; · &nbsp; Сетка маски 20 м</footer>
+  <aside>Выберите B03.tif, B11.tif, SCL.tif и при наличии TCI.tif, а также scene.json с калибровкой. Для учебного набора 22 мая подходит автоматический режим. Сравните число снежных ячеек и общую пригодную площадь. Для новой даты здесь показана собственная пригодная площадь. Для графика на пятом слайде использовано пересечение трёх дат.</aside>
+</section>
+
+<section id="end" class="slide dark">
+  <img class="vista" src="@@FILE:data/asset-08.uri@@" alt="Рельеф гор Сьерра-Невады по данным Copernicus DEM и Sentinel-2">
+  <div class="conclusion">
+    <h2 class="display" data-edit>Снег остался<br>выше по склону</h2>
+    <p data-edit>На среднем участке Велеты доля снега за 25 дней снизилась с 51,27 до 8,85 %. Это самое большое изменение из трёх зон.</p>
+    <p data-edit>К 6 июня наверху снег ещё занимал больше половины пригодной площади. В нижней зоне на общей площади не осталось ни одной снежной ячейки.</p>
+    <button class="jump" data-go="4">К графику →</button>
+    <button class="jump" data-go="8">К расчёту →</button>
+  </div>
+  <footer>Сьерра-Невада &nbsp; · &nbsp; Испания &nbsp; · &nbsp; 12 мая — 6 июня 2025</footer>
+  <aside>Сильнее всего доля снега сократилась в середине склона. Площадь сравнивали только в ячейках, пригодных на всех трёх датах. Ростовские примеры показывают работу того же алгоритма на другой местности. Для обсуждения расчёта и данных можно открыть источники.</aside>
+</section>
+<nav class="deck-controls" aria-label="Управление презентацией">
+  <button id="snowMotionToggle" aria-pressed="true" title="Включить или отключить анимацию">Эффекты: вкл.</button>
+  <button id="sources" title="Источники и контрольные данные (I)">Источники</button>
+  <button id="notes" title="Заметки докладчика (N)">Заметки</button>
+  <button id="prev" aria-label="Назад" title="Предыдущий слайд">←</button>
+  <span id="counter"></span>
+  <button id="next" aria-label="Вперёд" title="Следующий слайд">→</button>
+  <button id="full" aria-label="На весь экран" title="Во весь экран (F)"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12V3H12 M20 3H29V12 M29 20V29H20 M12 29H3V20"/></svg></button>
+</nav>
+<div id="snowTransit" hidden aria-hidden="true"><canvas width="1280" height="720"></canvas><button type="button" id="snowSkip">Пропустить перелёт · Esc</button></div>
+<div class="edit-hotzone"></div><button id="edit" title="Править текст (E)">Править</button>
+</main>
+</div>
+<dialog id="panel">
+  <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+  <div id="notesText" hidden></div>
+  <div id="sourcesText" hidden>
+    <h2>Данные и методика</h2>
+    <p>Снимки Sentinel-2 L2A получены из открытого каталога Element 84 Earth Search. Ссылки ведут на записи исходных сцен. Слои B03, B11, SCL и TCI относятся к одной дате и одному тайлу в каждом наборе.</p>
+    <h3>Снимки Велеты и Ростова-на-Дону</h3>
+    <div id="sourceList"><a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_30SVG_20250512_0_L2A">Велета · 12 мая 2025 · S2B_30SVG_20250512_0_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30SVG_20250519_0_L2A">Велета · 19 мая 2025 · S2A_30SVG_20250519_0_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30SVG_20250606_0_L2A">Велета · 6 июня 2025 · S2C_30SVG_20250606_0_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30SVG_20250529_1_L2A">Велета · 29 мая 2025 · S2A_30SVG_20250529_1_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TEN_20230209_0_L2A">Ростов · 9 февраля 2023 · S2A_37TEN_20230209_0_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_37TEN_20200215_1_L2A">Ростов · 15 февраля 2020 · S2A_37TEN_20200215_1_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37TEN_20180312_2_L2A">Ростов · 12 марта 2018 · S2B_37TEN_20180312_2_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_30SVG_20250522_0_L2A">Велета · 22 мая 2025 (загрузка) · S2B_30SVG_20250522_0_L2A</a>
+<a target="_blank" rel="noopener" href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37TEN_20260203_0_L2A">Ростов · 3 февраля 2026 (контроль) · S2C_37TEN_20260203_0_L2A</a></div>
+    <h3>Как получена маска</h3>
+    <p>Порог NDSI ≥ 0,40 — первое условие. В алгоритме Snow13 v3 учитываются яркость B03, класс сцены, разброс четырёх пикселей и соседство с облаками. При SCL 11 допускается NDSI от 0,35 при достаточной яркости. Код расчёта встроен в HTML. <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html" target="_blank" rel="noopener">Каналы и классы Sentinel-2</a>.</p>
+    <p>Для сопоставления трёх дат взяты границы из zones.geojson и общие ячейки из ready/Veleta/common.tif. Итоги сверены с snow_by_zone.csv. Для карты учтены центры ячеек. В Ростове показаны разные фрагменты R1–R3, по одному на каждый год. Их доли рассчитаны отдельно.</p>
+    <h3>Проверка и ограничения</h3>
+    <p>В прежней версии v2 для Ростова от 3 февраля 2026 года повторно вычли радиометрическую поправку, которую уже применил поставщик. Исправление изменило классификацию 315 200 из 580 800 ячеек. В текущем расчёте проверяется согласованность масштаба и смещения.</p>
+    <p>Спорные участки дважды проверены по цветному снимку, NDSI и SCL. Такая проверка выявляет расхождения слоёв, но определить, что скрыто под плотным облаком, по этому снимку нельзя. Для независимой оценки точности нужны полевые данные или эталонная разметка.</p>
+    <p>Сохранённая проверка версий на сцене 3 февраля охватывает 301 из 500 ячеек с уверенной визуальной разметкой ИИ и ответом всех трёх алгоритмов. Исправленная v2 и v3 совпали с этой разметкой на подвыборке. Переносить оценку на другие сцены нельзя.</p>
+    <h3>Глобус и определение страны</h3>
+    <p>Глобус — художественная визуализация с использованием <a href="https://earthobservatory.nasa.gov/features/BlueMarble" target="_blank" rel="noopener">NASA Blue Marble</a>, <a href="https://blackmarble.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Black Marble</a> и Natural Earth II. Страна определяется по положению точки на <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/" target="_blank" rel="noopener">карте Natural Earth</a>, а не по изображению. Для GeoTIFF берётся центр кадра, для JPG или PNG — записанные координаты, если они есть. В приграничной зоне результат приблизительный; весь кадр может захватывать две страны.</p>
+    <h3>Рельеф и лицензии</h3>
+    <p>Обложка и финал показывают рельеф Сьерра-Невады в условных цветах. На <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noopener">Copernicus DEM GLO-30</a> наложен снимок от 12 мая 2025 года. Для наглядности высота увеличена в 1,75 раза.</p>
+    <p lang="en">Contains modified Copernicus Sentinel data (2018, 2020, 2023, 2025, 2026). Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <details><summary>GeoTIFF.js, Pixelify Sans и Golos Text</summary><pre>GeoTIFF.js
+The MIT License (MIT)
+
+Copyright (c) 2015 EOX IT Services GmbH
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
+    <h3>Управление</h3>
+    <p>Стрелки, пробел или свайп листают слайды. F открывает полный экран, N — заметки, I — источники. E включает правку текста, Ctrl+S сохраняет отдельный HTML с правками.</p>
+    <p>Для новой сцены можно сохранить маску в GeoTIFF с шагом 20 м. Значение 1 означает снег, 0 — открытую поверхность без снега. Исключённые и спорные ячейки получают код 255 (NoData).</p>
+  </div>
+</dialog>
+<script type="application/json" id="data">@@FILE:data/scenes.json@@</script>
+<script type="application/json" id="cleanVeletaData">@@FILE:data/veleta-clean.json@@</script>
+<script type="application/json" id="boundaries">@@FILE:data/zones.json@@</script>
+<script type="text/plain" id="worker">@@FILE:scripts/mask-worker.js@@</script>
+<script>@@FILE:scripts/slides.js@@</script>
+
+<script>@@FILE:scripts/globe.js@@</script>
+<script>@@FILE:scripts/countries.js@@</script>
+<script>@@FILE:scripts/photo-gps.js@@</script>
+<script>@@FILE:scripts/motion.js@@</script>
+<script>@@FILE:scripts/flight-and-upload.js@@</script>
+<script>@@FILE:scripts/start.js@@</script>
+</body>
+</html>

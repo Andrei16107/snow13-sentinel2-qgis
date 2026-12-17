@@ -1,0 +1,21 @@
+{
+  "product": "S2C_MSIL2A_20260203T082141_N0511_R121_T37TEN_20260203T121922",
+  "source": "Earth Search v1 · Sentinel-2 L2A COG",
+  "catalog": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37TEN_20260203_0_L2A",
+  "asset_urls": {
+    "B03": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/T/EN/2026/2/S2C_37TEN_20260203_0_L2A/B03.tif",
+    "B11": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/T/EN/2026/2/S2C_37TEN_20260203_0_L2A/B11.tif",
+    "SCL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/T/EN/2026/2/S2C_37TEN_20260203_0_L2A/SCL.tif",
+    "TCI": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/T/EN/2026/2/S2C_37TEN_20260203_0_L2A/TCI.tif"
+  },
+  "scale": {
+    "B03": 0.0001,
+    "B11": 0.0001
+  },
+  "offset": {
+    "B03": 0,
+    "B11": 0
+  },
+  "earthsearch_boa_offset_applied": true,
+  "attribution": "Contains modified Copernicus Sentinel data 2026."
+}
